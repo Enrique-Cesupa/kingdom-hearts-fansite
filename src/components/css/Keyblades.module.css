@@ -1,0 +1,228 @@
+/* src/components/css/Keyblades.module.css */
+
+.container {
+  padding: 2.5rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title {
+  font-family: 'Exo 2', sans-serif;
+  color: #FFCC00;
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInTitle 1s forwards;
+}
+
+.titleLoaded {
+  animation: glowIn 2s 0.3s ease-out forwards;
+}
+
+.subtitle {
+  text-align: center;
+  color: #87CEFA;
+  font-size: 1.2rem;
+  margin-bottom: 2.5rem;
+  font-family: 'Montserrat', sans-serif;
+  opacity: 0;
+}
+
+.fadeIn {
+  animation: fadeIn 1s 0.5s forwards;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2.2rem;
+  padding: 0 1rem;
+}
+
+.card {
+  background: rgba(20, 20, 40, 0.85);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  opacity: 0;
+  transform: translateY(20px);
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+  border-color: var(--cor-tema);
+}
+
+.cardLoaded {
+  animation: fadeInUp 0.8s calc(0.7s + var(--delay)) forwards;
+}
+
+.imageWrapper {
+  background: rgba(10, 10, 20, 0.9);
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  position: relative;
+}
+
+.keybladeImg {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform-origin: center;
+}
+
+/* ✨ Efeito de Invocação ao passar o mouse */
+.card:hover .keybladeImg {
+  transform: rotate(5deg) scale(1.15);
+  filter: 
+    drop-shadow(0 0 15px var(--cor-tema))
+    drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+  animation: invokeGlow 2s infinite alternate;
+}
+
+.info {
+  padding: 1.6rem;
+  color: #e0e0ff;
+}
+
+.nome {
+  font-family: 'Exo 2', sans-serif;
+  font-size: 1.8rem;
+  margin: 0 0 0.6rem 0;
+  color: var(--cor-tema);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+.detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+}
+
+.detalhes span {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  border-left: 3px solid var(--cor-tema);
+}
+
+.descricao {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.7;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* ✨ Animação de brilho pulsante (invocação) */
+@keyframes invokeGlow {
+  0% {
+    filter: 
+      drop-shadow(0 0 15px var(--cor-tema))
+      drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+  }
+  100% {
+    filter: 
+      drop-shadow(0 0 25px var(--cor-tema))
+      drop-shadow(0 0 50px rgba(255, 255, 255, 0.5));
+  }
+}
+
+/* Animações de entrada */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInTitle {
+  to {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowIn {
+  0% {
+    opacity: 0.9;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 30px rgba(255, 204, 0, 0.9),
+                 0 0 50px rgba(255, 204, 0, 0.7);
+  }
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(255, 204, 0, 0.8);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .keybladeImg {
+    max-height: 160px;
+  }
+
+  .nome {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1.8rem 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .info {
+    padding: 1.3rem;
+  }
+
+  .keybladeImg {
+    max-height: 140px;
+  }
+
+  .detalhes {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .card:hover .keybladeImg {
+    transform: rotate(3deg) scale(1.1);
+  }
+}
